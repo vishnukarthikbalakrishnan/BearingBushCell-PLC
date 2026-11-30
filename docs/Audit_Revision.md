@@ -1,0 +1,27 @@
+# Targeted audit revision — 2026-11-28
+
+## Findings and corrections
+
+**Exit accounting race reproduced.** The plant is called before the controller and sees previous-scan commands. A physical exit increments a virtual bin immediately. Previously production was counted only in ConfirmExit on the following scan; STOP, contradiction fault or manual selection could bypass that branch. All 12 deterministic pre-correction cases observed one physical bin entry and zero production. Cases cover OK/NOK and disturbances on the exit scan or the following ConfirmExit scan. Expected and observed data are preserved in tests/evidence/audit_reproduction.json, with scan traces. No result was edited into a pass.
+
+**Corrected at the physical event.** A rising exit event commits an evaluated, pending automatic part while State is Unload, before STOP/fault/mode priority is processed. The pending token is consumed once. ConfirmExit only performs cleanup. Physical recovery exits and manual exits are also captured before interruption processing and counted separately. The same 12 reproduction cases pass after the correction (the original working repository; the same 12 cases passed after the fix). A disturbance before physical exit still interrupts the part and recovery discards it. Conservation is checked independently against the plant bins every scan.
+
+**Additional uninspected-exit defect reproduced during final regression.** The continuous conservation invariant failed original case 14: failed station feedback let the plant carry a part through to the NOK bin before transport timeout, with no matching accounting category. The original final-state fault predicate was satisfied, but the added scan invariant exposed the missing discard. Evidence is preserved in regression_station_exit_gap.json/log. Rising unqualified physical exits now commit one Discarded entry before fault/recovery. New ID 127 verifies that later timeout/recovery cannot count it again.
+
+**Manual workflow gap reproduced by code/workflow inspection.** The original manual requests could not feed an empty station, so a complete positive manual actuator demonstration was unavailable. This was not a count-race reproduction test. Added a one-shot LoadComponent command accepted only in armed Manual mode, with empty plant, home press, open clamp and all jog requests released. JogConveyor transports to the station; separate JogUnload carries the part out. Manual exits go to the default NOK bin and ManualExited, never Total/OK/NOK production. The positive end-to-end workflow and rejected load/stop cases run in the actual PLC tests.
+
+**Inspection evidence gap confirmed by source inspection.** The result was latched but displayed force/depth were live injection values. StoredForceN, StoredDepthMm, StoredValid and StoredAssemblyComplete now capture the same inspection snapshot as Accepted/Reason. They remain unchanged when live values change and are cleared with the existing quality reset lifecycle. Both displays are labelled separately. Tests cover OK, force-NOK, depth-NOK and invalid measurement snapshots.
+
+**HMI input failure reproduced and resolved for the installed environment.** In an isolated copy, the existing ST input action, native Tap and native Toggle all failed to produce observed changes with client animations/overlay enabled. Disabling that supported project option switched the online editor renderer; an ST button visibly incremented its PLC counter and navigation visibly opened FaultInjection. The same setting is saved in the revised main project. This is an observed renderer-specific workaround, not a claim about the internal cause of the embedded-browser failure. Native movement bindings animate MachineView without that interpolation option. See the UI evidence record for final main-project observations.
+
+## Additional tests and invariants
+
+Original IDs 1–51 remain regression tests. New IDs 52–127 correspond to local IDs 1–76 in tests/audit_cases.json. Thirty cases disturb OK/NOK exits at offsets −2, −1, 0, +1 and +2 logical scans. Thirty disturb ten sequence states with STOP, contradiction fault or mode selection. Sixteen cover positive/negative manual loading, manual/recovery exit interruption, repeated sensor frames, stored inspection data and an uninspected exit caused by a failed station sensor.
+
+Every expanded fixture scan checks conveyor and press permissives, stopped/faulted movement inhibition, clamp permissives, OK-route consistency, physical exit route, category conservation and monotonic single-increment accounting. Bit masks and scan traces are read from the compiled PLC harness. Original fixtures also run continuous checks. See FB_AuditTests and FB_TestHarness for the executable conditions.
+
+Conservation: Total = OK + NOK; model OK bin = production OK; model NOK bin = production NOK + Discarded + ManualExited. Discarded includes recovery rejects and uninspected pass-through parts. Accounting commits the category present at the physical exit, even if that same scan changes operating mode. A sustained exit frame cannot count the same part again.
+
+## Version preservation and finalization
+
+The v1 baseline is kept outside this repository. This revision updates existing POUs, adds a separate audit harness and one schematic page; device, task and controller/plant separation remain. Final checksums are recorded only after final native saves, simulation and import/rebuild validation. Checksums identify artifacts, not certification.

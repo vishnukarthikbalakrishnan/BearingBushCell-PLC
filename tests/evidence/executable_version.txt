@@ -1,0 +1,1 @@
+CODESYS.exe FileVersion 3.5.21.10, ProductVersion 3.5.21.10 (CODESYS V3.5 SP21 Patch 1)

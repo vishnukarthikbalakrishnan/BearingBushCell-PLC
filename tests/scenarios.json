@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "name": "Nominal",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "One accepted part, zero machine fault"
+  },
+  {
+    "id": 2,
+    "name": "Insufficient force",
+    "init": "inj.ForceN := 1400; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 3,
+    "name": "Excessive force",
+    "init": "inj.ForceN := 2600; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 4,
+    "name": "Insufficient depth",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 9.7;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 5,
+    "name": "Excessive depth",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 10.3;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 6,
+    "name": "Force minimum inclusive",
+    "init": "inj.ForceN := 1500; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "One accepted part, zero machine fault"
+  },
+  {
+    "id": 7,
+    "name": "Force maximum inclusive",
+    "init": "inj.ForceN := 2500; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "One accepted part, zero machine fault"
+  },
+  {
+    "id": 8,
+    "name": "Depth minimum inclusive",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 9.8;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "One accepted part, zero machine fault"
+  },
+  {
+    "id": 9,
+    "name": "Depth maximum inclusive",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 10.2;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "One accepted part, zero machine fault"
+  },
+  {
+    "id": 10,
+    "name": "Force just outside",
+    "init": "inj.ForceN := 1499.9; inj.DepthMm := 10;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 11,
+    "name": "Depth just outside",
+    "init": "inj.ForceN := 2000; inj.DepthMm := 10.2001;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1",
+    "description": "One rejected part, zero machine fault"
+  },
+  {
+    "id": 12,
+    "name": "Missing component",
+    "init": "inj.MissingPart := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 101 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 101; zero production; actuators inhibited"
+  },
+  {
+    "id": 13,
+    "name": "Conveyor jam symptom",
+    "init": "inj.ConveyorJam := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 102 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 102; zero production; actuators inhibited"
+  },
+  {
+    "id": 14,
+    "name": "Station sensor failure symptom",
+    "init": "inj.StationSensorFailed := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 102 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 102; zero production; actuators inhibited"
+  },
+  {
+    "id": 15,
+    "name": "Clamp close blocked",
+    "init": "inj.ClampCloseBlocked := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 103 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 103; zero production; actuators inhibited"
+  },
+  {
+    "id": 16,
+    "name": "Clamp feedback absent",
+    "init": "inj.ClampFeedbackFailed := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 103 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 103; zero production; actuators inhibited"
+  },
+  {
+    "id": 17,
+    "name": "Press extension blocked",
+    "init": "inj.PressExtendBlocked := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 104 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 104; zero production; actuators inhibited"
+  },
+  {
+    "id": 18,
+    "name": "Press retraction blocked",
+    "init": "inj.PressRetractBlocked := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 105 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 105; zero production; actuators inhibited"
+  },
+  {
+    "id": 19,
+    "name": "Clamp opening blocked",
+    "init": "inj.ClampOpenBlocked := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 106 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 106; zero production; actuators inhibited"
+  },
+  {
+    "id": 20,
+    "name": "Unload blocked",
+    "init": "inj.UnloadBlocked := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 107 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 107; zero production; actuators inhibited"
+  },
+  {
+    "id": 21,
+    "name": "Invalid measurement",
+    "init": "inj.InvalidMeasurement := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 109 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 109; zero production; actuators inhibited"
+  },
+  {
+    "id": 22,
+    "name": "Contradictory sensors",
+    "init": "inj.Contradiction := TRUE;",
+    "step": "",
+    "expected": "c.Fault.Code = 108 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Fault 108; zero production; actuators inhibited"
+  },
+  {
+    "id": 23,
+    "name": "Start and stop simultaneous",
+    "init": "",
+    "step": "h.Start := tick >= 3; h.Stop := tick = 3;",
+    "expected": "c.Mode = E_Mode.Stopped AND c.Stats.Total = 0",
+    "description": "Stop wins; held start never restarts"
+  },
+  {
+    "id": 24,
+    "name": "Interrupted cycle recovery, held start",
+    "init": "",
+    "step": "h.Start := tick >= 3; h.Stop := tick = 400; h.Reset := tick = 700;",
+    "expected": "c.Mode = E_Mode.Idle AND c.Stats.Total = 0 AND c.Stats.Discarded = 1",
+    "description": "Recovery discards interrupted part and waits for a fresh start"
+  },
+  {
+    "id": 25,
+    "name": "Fault recovery followed by fresh cycle",
+    "init": "inj.ClampCloseBlocked := TRUE;",
+    "step": "IF tick = 700 THEN inj.ClampCloseBlocked := FALSE; END_IF; h.Reset := tick = 701; h.Start := (tick = 3) OR (tick = 1200);",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1 AND c.Stats.Discarded = 1",
+    "description": "Recover first part, accept next part exactly once"
+  },
+  {
+    "id": 26,
+    "name": "Invalid reset while idle",
+    "init": "",
+    "step": "h.Start := FALSE; h.Reset := tick = 3;",
+    "expected": "sawReset AND c.Mode = E_Mode.Idle AND c.Stats.Total = 0",
+    "description": "Reset is rejected and cannot start production"
+  },
+  {
+    "id": 27,
+    "name": "Reset with contradictory sensors",
+    "init": "inj.Contradiction := TRUE;",
+    "step": "h.Reset := tick = 4;",
+    "expected": "sawReset AND c.Fault.Code = 108 AND c.Mode = E_Mode.Faulted",
+    "description": "Contradiction blocks reset/recovery"
+  },
+  {
+    "id": 28,
+    "name": "Manual press permissive",
+    "init": "",
+    "step": "h.Start := FALSE; h.ManualSelected := tick >= 1; h.JogPressExtend := tick > 2;",
+    "expected": "c.Mode = E_Mode.Manual AND NOT c.Cmd.PressExtend AND NOT m.Sensors.PressExtended",
+    "description": "No part and clamp feedback: press remains off"
+  },
+  {
+    "id": 29,
+    "name": "Mode selection during production",
+    "init": "",
+    "step": "h.ManualSelected := tick >= 400;",
+    "expected": "c.Mode = E_Mode.Stopped AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend",
+    "description": "Mode selection stops interrupted automatic cycle"
+  },
+  {
+    "id": 30,
+    "name": "Statistics duplicate suppression",
+    "init": "",
+    "step": "stats(Complete := TRUE, Accepted := TRUE, Cycle := T#7s, Aborted := FALSE);",
+    "expected": "stats.Total = 1 AND stats.OK = 1",
+    "description": "Held completion input counts exactly once"
+  },
+  {
+    "id": 31,
+    "name": "Deterministic timer saturation",
+    "init": "",
+    "step": "timer(Enable := TRUE, PT := T#100ms, ScanTime := T#10ms);",
+    "expected": "timer.Q AND timer.ET = T#100ms",
+    "description": "Timer reaches and saturates at preset"
+  },
+  {
+    "id": 32,
+    "name": "Deterministic timer reset",
+    "init": "",
+    "step": "timer(Enable := tick < 20, PT := T#100ms, ScanTime := T#10ms);",
+    "expected": "NOT timer.Q AND timer.ET = T#0ms",
+    "description": "Disabled timer resets elapsed time and Q"
+  },
+  {
+    "id": 33,
+    "name": "Invalid quality validity",
+    "init": "",
+    "step": "quality(Evaluate := TRUE, Valid := FALSE, AssemblyComplete := TRUE, ForceN := 2000, DepthMm := 10, Cfg := cfg, Clear := FALSE);",
+    "expected": "NOT quality.Accepted AND quality.Reason = 1",
+    "description": "Invalid sample cannot be accepted"
+  },
+  {
+    "id": 34,
+    "name": "Incomplete assembly quality",
+    "init": "",
+    "step": "quality(Evaluate := TRUE, Valid := TRUE, AssemblyComplete := FALSE, ForceN := 2000, DepthMm := 10, Cfg := cfg, Clear := FALSE);",
+    "expected": "NOT quality.Accepted AND quality.Reason = 2",
+    "description": "Incomplete assembly cannot be accepted"
+  },
+  {
+    "id": 35,
+    "name": "Quality result latch",
+    "init": "",
+    "step": "quality(Evaluate := tick = 0, Valid := TRUE, AssemblyComplete := TRUE, ForceN := SEL(tick = 0, 1000.0, 2000.0), DepthMm := 10, Cfg := cfg, Clear := FALSE);",
+    "expected": "quality.Accepted AND quality.Evaluated",
+    "description": "Subsequent measurement changes do not overwrite result"
+  },
+  {
+    "id": 36,
+    "name": "Three automatic cycles",
+    "init": "",
+    "step": "h.Start := (tick = 3) OR (tick = 900) OR (tick = 1800);",
+    "expected": "c.Stats.Total = 3 AND c.Stats.OK = 3 AND c.Stats.AverageCycle >= T#6300ms AND c.Stats.AverageCycle < T#7s",
+    "description": "Three cycles, exact counts, plausible average cycle time"
+  },
+  {
+    "id": 37,
+    "name": "Cycle duration record",
+    "init": "",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1 AND c.Stats.LastCycle >= T#6300ms AND c.Stats.LastCycle < T#7s",
+    "description": "Cycle time includes mechanics and scan transitions"
+  },
+  {
+    "id": 38,
+    "name": "Controller cannot generate feedback",
+    "init": "",
+    "step": "h.Start := tick = 3;",
+    "expected": "c.Fault.Code = 101 AND c.Stats.Total = 0",
+    "description": "Controller with frozen initial sensors times out"
+  },
+  {
+    "id": 39,
+    "name": "Clamp conflicting manual requests",
+    "init": "",
+    "step": "clamp(CloseRequest := TRUE, OpenRequest := TRUE, PressHome := TRUE, ConveyorOff := TRUE, PartAtStation := TRUE);",
+    "expected": "NOT clamp.Close AND NOT clamp.Open",
+    "description": "Opposing clamp commands are both inhibited"
+  },
+  {
+    "id": 40,
+    "name": "Press conflicting manual requests",
+    "init": "",
+    "step": "press(ExtendRequest := TRUE, RetractRequest := TRUE, ClampClosed := TRUE, ConveyorOff := TRUE, PartAtStation := TRUE);",
+    "expected": "NOT press.Extend AND NOT press.Retract",
+    "description": "Opposing press commands are both inhibited"
+  },
+  {
+    "id": 41,
+    "name": "Start stop reset simultaneous",
+    "init": "",
+    "step": "h.Start := tick = 3; h.Stop := tick = 3; h.Reset := tick = 3;",
+    "expected": "c.Mode = E_Mode.Stopped AND c.Stats.Total = 0",
+    "description": "Stop has highest operator-command priority"
+  },
+  {
+    "id": 42,
+    "name": "Start reset simultaneous",
+    "init": "",
+    "step": "h.Start := tick = 3; h.Reset := tick = 3;",
+    "expected": "sawReset AND c.Mode = E_Mode.Idle AND c.Stats.Total = 0",
+    "description": "Reset suppresses start and is rejected while idle"
+  },
+  {
+    "id": 43,
+    "name": "Uncommanded plant remains initial",
+    "init": "",
+    "step": "h.Start := FALSE;",
+    "expected": "NOT m.Sensors.PartPresent AND m.Sensors.ClampOpen AND m.Sensors.PressHome",
+    "description": "Independent plant cannot self-start"
+  },
+  {
+    "id": 44,
+    "name": "NOK counting and result retained",
+    "init": "inj.ForceN := 2600;",
+    "step": "",
+    "expected": "c.Stats.Total = 1 AND c.Stats.NOK = 1 AND c.Fault.Code = 0 AND m.NOKBinCount = 1 AND NOT c.Quality.Accepted AND c.Quality.Reason = 3",
+    "description": "Product rejection retained after sorting"
+  },
+  {
+    "id": 45,
+    "name": "Recovery press-home timeout",
+    "init": "",
+    "step": "h.Stop := tick = 400; h.Reset := tick = 500; IF tick >= 500 THEN inj.PressRetractBlocked := TRUE; END_IF;",
+    "expected": "c.Mode = E_Mode.Faulted AND c.Fault.Code = 105",
+    "description": "Recovery checks press home and faults on timeout"
+  },
+  {
+    "id": 46,
+    "name": "Stale jog on mode selection",
+    "init": "",
+    "step": "h.Start := FALSE; h.ManualSelected := tick >= 1; h.JogConveyor := TRUE;",
+    "expected": "c.Mode = E_Mode.Manual AND NOT c.Cmd.Conveyor",
+    "description": "Manual mode requires release of stale jogs before arming"
+  },
+  {
+    "id": 47,
+    "name": "Recovery clamp-open timeout",
+    "init": "",
+    "step": "h.Stop := tick = 400; h.Reset := tick = 500; IF tick >= 500 THEN inj.ClampOpenBlocked := TRUE; END_IF;",
+    "expected": "c.Mode = E_Mode.Faulted AND c.Fault.Code = 106",
+    "description": "Recovery checks clamp open and faults on timeout"
+  },
+  {
+    "id": 48,
+    "name": "Missing part recovery without discard",
+    "init": "inj.MissingPart := TRUE;",
+    "step": "IF tick = 700 THEN inj.MissingPart := FALSE; END_IF; h.Reset := tick = 701;",
+    "expected": "c.Mode = E_Mode.Idle AND c.Fault.Code = 0 AND c.Stats.Discarded = 0 AND c.Stats.Total = 0",
+    "description": "Empty-machine recovery clears fault without counting scrap"
+  },
+  {
+    "id": 49,
+    "name": "Start after long idle",
+    "init": "",
+    "step": "h.Start := tick = 1000;",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1",
+    "description": "Idle time cannot cause an immediate sequence timeout"
+  },
+  {
+    "id": 50,
+    "name": "Held start produces one cycle",
+    "init": "",
+    "step": "h.Start := tick >= 3;",
+    "expected": "c.Stats.Total = 1 AND c.Stats.OK = 1 AND c.Fault.Code = 0 AND m.OKBinCount = 1 AND c.Mode = E_Mode.Idle",
+    "description": "No repeat cycle without fresh start edge"
+  }
+]

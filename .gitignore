@@ -1,0 +1,22 @@
+# CODESYS generated / per-user files
+*.opt
+*.~u
+*_project.precompilecache
+*.compileinfo
+*.bootinfo
+*.bootinfo_guids
+*.simulation.*
+*.project.bak
+*.projectarchive.bak
+# local test output (committed evidence lives in tests/evidence)
+tests/results/
+# misc
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# native CODESYS project/export files are intentionally not published
+*.project
+*.export
+*.projectarchive

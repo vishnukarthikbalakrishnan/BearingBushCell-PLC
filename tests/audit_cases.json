@@ -1,0 +1,686 @@
+[
+  {
+    "id": 1,
+    "globalId": 52,
+    "name": "OK exit STOP offset -2",
+    "setup": "eventKind:=0; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 2,
+    "globalId": 53,
+    "name": "OK exit STOP offset -1",
+    "setup": "eventKind:=0; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 3,
+    "globalId": 54,
+    "name": "OK exit STOP offset 0",
+    "setup": "eventKind:=0; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 4,
+    "globalId": 55,
+    "name": "OK exit STOP offset 1",
+    "setup": "eventKind:=0; ",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 5,
+    "globalId": 56,
+    "name": "OK exit STOP offset 2",
+    "setup": "eventKind:=0; ",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 6,
+    "globalId": 57,
+    "name": "OK exit fault offset -2",
+    "setup": "eventKind:=1; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 7,
+    "globalId": 58,
+    "name": "OK exit fault offset -1",
+    "setup": "eventKind:=1; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 8,
+    "globalId": 59,
+    "name": "OK exit fault offset 0",
+    "setup": "eventKind:=1; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 9,
+    "globalId": 60,
+    "name": "OK exit fault offset 1",
+    "setup": "eventKind:=1; ",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 10,
+    "globalId": 61,
+    "name": "OK exit fault offset 2",
+    "setup": "eventKind:=1; ",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 11,
+    "globalId": 62,
+    "name": "OK exit mode offset -2",
+    "setup": "eventKind:=2; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 12,
+    "globalId": 63,
+    "name": "OK exit mode offset -1",
+    "setup": "eventKind:=2; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 13,
+    "globalId": 64,
+    "name": "OK exit mode offset 0",
+    "setup": "eventKind:=2; ",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 14,
+    "globalId": 65,
+    "name": "OK exit mode offset 1",
+    "setup": "eventKind:=2; ",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 15,
+    "globalId": 66,
+    "name": "OK exit mode offset 2",
+    "setup": "eventKind:=2; ",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.OK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 16,
+    "globalId": 67,
+    "name": "NOK exit STOP offset -2",
+    "setup": "eventKind:=0; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 17,
+    "globalId": 68,
+    "name": "NOK exit STOP offset -1",
+    "setup": "eventKind:=0; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 18,
+    "globalId": 69,
+    "name": "NOK exit STOP offset 0",
+    "setup": "eventKind:=0; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 19,
+    "globalId": 70,
+    "name": "NOK exit STOP offset 1",
+    "setup": "eventKind:=0; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 20,
+    "globalId": 71,
+    "name": "NOK exit STOP offset 2",
+    "setup": "eventKind:=0; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 21,
+    "globalId": 72,
+    "name": "NOK exit fault offset -2",
+    "setup": "eventKind:=1; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 22,
+    "globalId": 73,
+    "name": "NOK exit fault offset -1",
+    "setup": "eventKind:=1; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 23,
+    "globalId": 74,
+    "name": "NOK exit fault offset 0",
+    "setup": "eventKind:=1; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 24,
+    "globalId": 75,
+    "name": "NOK exit fault offset 1",
+    "setup": "eventKind:=1; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 25,
+    "globalId": 76,
+    "name": "NOK exit fault offset 2",
+    "setup": "eventKind:=1; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 26,
+    "globalId": 77,
+    "name": "NOK exit mode offset -2",
+    "setup": "eventKind:=2; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1470ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 27,
+    "globalId": 78,
+    "name": "NOK exit mode offset -1",
+    "setup": "eventKind:=2; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1480ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Interrupted before physical exit: recovered part discarded, no production"
+  },
+  {
+    "id": 28,
+    "globalId": 79,
+    "name": "NOK exit mode offset 0",
+    "setup": "eventKind:=2; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.State=E_State.Unload) AND (m.exitT.ET>=T#1490ms)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 29,
+    "globalId": 80,
+    "name": "NOK exit mode offset 1",
+    "setup": "eventKind:=2; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 30,
+    "globalId": 81,
+    "name": "NOK exit mode offset 2",
+    "setup": "eventKind:=2; inj.ForceN:=2600;",
+    "step": "IF NOT triggered AND ((c.Mode=E_Mode.Idle) AND (c.Stats.Total=1)) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.NOK=1 AND c.Stats.Discarded=0",
+    "expected": "Completed physical exit counted once despite interruption"
+  },
+  {
+    "id": 31,
+    "globalId": 82,
+    "name": "STOP entering WaitPart",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.WaitPart) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 32,
+    "globalId": 83,
+    "name": "STOP entering Transport",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.Transport) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 33,
+    "globalId": 84,
+    "name": "STOP entering CloseClamp",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.CloseClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 34,
+    "globalId": 85,
+    "name": "STOP entering ExtendPress",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.ExtendPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 35,
+    "globalId": 86,
+    "name": "STOP entering Inspect",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.Inspect) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 36,
+    "globalId": 87,
+    "name": "STOP entering RetractPress",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.RetractPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 37,
+    "globalId": 88,
+    "name": "STOP entering OpenClamp",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.OpenClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 38,
+    "globalId": 89,
+    "name": "STOP entering Sort",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.Sort) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 39,
+    "globalId": 90,
+    "name": "STOP entering Unload",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.Unload) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 40,
+    "globalId": 91,
+    "name": "STOP entering ConfirmExit",
+    "setup": "eventKind:=0;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.Discarded=0",
+    "expected": "Exit already committed; interruption does not lose production"
+  },
+  {
+    "id": 41,
+    "globalId": 92,
+    "name": "fault entering WaitPart",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.WaitPart) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 42,
+    "globalId": 93,
+    "name": "fault entering Transport",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.Transport) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 43,
+    "globalId": 94,
+    "name": "fault entering CloseClamp",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.CloseClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 44,
+    "globalId": 95,
+    "name": "fault entering ExtendPress",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.ExtendPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 45,
+    "globalId": 96,
+    "name": "fault entering Inspect",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.Inspect) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 46,
+    "globalId": 97,
+    "name": "fault entering RetractPress",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.RetractPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 47,
+    "globalId": 98,
+    "name": "fault entering OpenClamp",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.OpenClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 48,
+    "globalId": 99,
+    "name": "fault entering Sort",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.Sort) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 49,
+    "globalId": 100,
+    "name": "fault entering Unload",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.Unload) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 50,
+    "globalId": 101,
+    "name": "fault entering ConfirmExit",
+    "setup": "eventKind:=1;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.Discarded=0",
+    "expected": "Exit already committed; interruption does not lose production"
+  },
+  {
+    "id": 51,
+    "globalId": 102,
+    "name": "mode entering WaitPart",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.WaitPart) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 52,
+    "globalId": 103,
+    "name": "mode entering Transport",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.Transport) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 53,
+    "globalId": 104,
+    "name": "mode entering CloseClamp",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.CloseClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 54,
+    "globalId": 105,
+    "name": "mode entering ExtendPress",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.ExtendPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 55,
+    "globalId": 106,
+    "name": "mode entering Inspect",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.Inspect) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 56,
+    "globalId": 107,
+    "name": "mode entering RetractPress",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.RetractPress) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 57,
+    "globalId": 108,
+    "name": "mode entering OpenClamp",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.OpenClamp) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 58,
+    "globalId": 109,
+    "name": "mode entering Sort",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.Sort) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 59,
+    "globalId": 110,
+    "name": "mode entering Unload",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.Unload) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "No automatic restart; recovery discards remaining component"
+  },
+  {
+    "id": 60,
+    "globalId": 111,
+    "name": "mode entering ConfirmExit",
+    "setup": "eventKind:=2;",
+    "step": "IF NOT triggered AND (c.State=E_State.ConfirmExit) THEN fire:=TRUE; END_IF;",
+    "predicate": "c.Stats.Total=1 AND c.Stats.Discarded=0",
+    "expected": "Exit already committed; interruption does not lose production"
+  },
+  {
+    "id": 61,
+    "globalId": 112,
+    "name": "Permitted manual complete workflow",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE; h.ManualSelected:=TRUE;\n IF tick=3 THEN h.LoadComponent:=TRUE; END_IF;\n CASE manualStep OF\n 0: IF m.Sensors.Available THEN manualStep:=1; END_IF;\n 1: h.JogConveyor:=TRUE; IF m.Sensors.AtStation THEN sawTransport:=TRUE; manualStep:=2; END_IF;\n 2: h.JogClampClose:=TRUE; IF m.Sensors.ClampClosed THEN sawClose:=TRUE; manualStep:=3; END_IF;\n 3: h.JogPressExtend:=TRUE; IF m.Sensors.PressExtended THEN sawExtend:=TRUE; manualStep:=4; END_IF;\n 4: h.JogPressRetract:=TRUE; IF m.Sensors.PressHome THEN sawRetract:=TRUE; manualStep:=5; END_IF;\n 5: h.JogClampOpen:=TRUE; IF m.Sensors.ClampOpen THEN sawOpen:=TRUE; manualStep:=6; END_IF;\n 6: h.JogUnload:=TRUE;\n END_CASE;",
+    "predicate": "sawTransport AND sawClose AND sawExtend AND sawRetract AND sawOpen AND c.Stats.ManualExited=1 AND c.Stats.Total=0 AND m.NOKBinCount=1",
+    "expected": "Safe load, conveyor transport, clamp close, press extend/retract, clamp open and deliberate manual unload all actually occur"
+  },
+  {
+    "id": 62,
+    "globalId": 113,
+    "name": "Load request rejected in automatic",
+    "setup": "",
+    "step": "IF tick=100 THEN h.LoadComponent:=TRUE; END_IF;",
+    "predicate": "sawLoadRejected AND c.Stats.Total=1 AND m.OKBinCount=1",
+    "expected": "Loading during automatic is rejected without adding a component"
+  },
+  {
+    "id": 63,
+    "globalId": 114,
+    "name": "Occupied manual load rejected",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE;h.ManualSelected:=TRUE;h.LoadComponent:=(tick=3) OR (tick=10);",
+    "predicate": "sawLoadRejected AND m.Sensors.PartPresent AND c.Stats.Total=0",
+    "expected": "Second request cannot replace or add to an occupied cell"
+  },
+  {
+    "id": 64,
+    "globalId": 115,
+    "name": "Manual transport STOP",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE; h.ManualSelected:=TRUE;\n IF tick=3 THEN h.LoadComponent:=TRUE; END_IF;\n CASE manualStep OF\n 0: IF m.Sensors.Available THEN manualStep:=1; END_IF;\n 1: h.JogConveyor:=TRUE; IF m.Sensors.AtStation THEN sawTransport:=TRUE; manualStep:=2; END_IF;\n 2: h.JogClampClose:=TRUE; IF m.Sensors.ClampClosed THEN sawClose:=TRUE; manualStep:=3; END_IF;\n 3: h.JogPressExtend:=TRUE; IF m.Sensors.PressExtended THEN sawExtend:=TRUE; manualStep:=4; END_IF;\n 4: h.JogPressRetract:=TRUE; IF m.Sensors.PressHome THEN sawRetract:=TRUE; manualStep:=5; END_IF;\n 5: h.JogClampOpen:=TRUE; IF m.Sensors.ClampOpen THEN sawOpen:=TRUE; manualStep:=6; END_IF;\n 6: h.JogUnload:=TRUE;\n END_CASE; IF (manualStep=1) AND (tick>50) AND NOT triggered THEN fire:=TRUE;eventKind:=0;END_IF;",
+    "predicate": "triggered AND c.Stats.Discarded=1 AND c.Stats.ManualExited=0 AND c.Stats.Total=0",
+    "expected": "Manual motion is inhibited on STOP and recovery removes the loaded part"
+  },
+  {
+    "id": 65,
+    "globalId": 116,
+    "name": "Manual load rejected while stopped",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE;h.ManualSelected:=TRUE;h.Stop:=tick>=3;h.LoadComponent:=tick=10;",
+    "predicate": "sawLoadRejected AND NOT m.Sensors.PartPresent AND c.Stats.Total=0",
+    "expected": "Stopped mode inhibits loading"
+  },
+  {
+    "id": 66,
+    "globalId": 117,
+    "name": "Held manual load creates one part",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE;h.ManualSelected:=TRUE;h.LoadComponent:=tick>=3;",
+    "predicate": "m.Sensors.PartPresent AND c.Stats.Total=0 AND m.OKBinCount+m.NOKBinCount=0",
+    "expected": "Held load is edge-detected and does not produce repeat components"
+  },
+  {
+    "id": 67,
+    "globalId": 118,
+    "name": "OK inspection snapshot survives live change",
+    "setup": "",
+    "step": "IF c.Quality.Evaluated THEN inj.ForceN:=1400;inj.DepthMm:=9.7; END_IF;",
+    "predicate": "c.Quality.StoredForceN=2000 AND c.Quality.StoredDepthMm=10 AND c.Quality.StoredValid AND m.Sensors.ForceN=1400 AND m.Sensors.DepthMm=9.7 AND c.Quality.Accepted=TRUE AND c.Stats.OK=1",
+    "expected": "Inspection force/depth/validity and classification remain latched while live measurements change"
+  },
+  {
+    "id": 68,
+    "globalId": 119,
+    "name": "NOK inspection snapshot survives live change",
+    "setup": "inj.ForceN:=2600;",
+    "step": "IF c.Quality.Evaluated THEN inj.ForceN:=1400;inj.DepthMm:=9.7; END_IF;",
+    "predicate": "c.Quality.StoredForceN=2600 AND c.Quality.StoredDepthMm=10 AND c.Quality.StoredValid AND m.Sensors.ForceN=1400 AND m.Sensors.DepthMm=9.7 AND c.Quality.Accepted=FALSE AND c.Stats.NOK=1",
+    "expected": "Inspection force/depth/validity and classification remain latched while live measurements change"
+  },
+  {
+    "id": 69,
+    "globalId": 120,
+    "name": "Manual exit STOP at physical exit",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE; h.ManualSelected:=TRUE;\n IF tick=3 THEN h.LoadComponent:=TRUE; END_IF;\n CASE manualStep OF\n 0: IF m.Sensors.Available THEN manualStep:=1; END_IF;\n 1: h.JogConveyor:=TRUE; IF m.Sensors.AtStation THEN sawTransport:=TRUE; manualStep:=2; END_IF;\n 2: h.JogClampClose:=TRUE; IF m.Sensors.ClampClosed THEN sawClose:=TRUE; manualStep:=3; END_IF;\n 3: h.JogPressExtend:=TRUE; IF m.Sensors.PressExtended THEN sawExtend:=TRUE; manualStep:=4; END_IF;\n 4: h.JogPressRetract:=TRUE; IF m.Sensors.PressHome THEN sawRetract:=TRUE; manualStep:=5; END_IF;\n 5: h.JogClampOpen:=TRUE; IF m.Sensors.ClampOpen THEN sawOpen:=TRUE; manualStep:=6; END_IF;\n 6: h.JogUnload:=TRUE;\n END_CASE; IF NOT triggered AND (manualStep=6) AND (m.exitT.ET>=T#1490ms) THEN fire:=TRUE;eventKind:=0; END_IF;",
+    "predicate": "triggered AND c.Stats.ManualExited=1 AND c.Stats.Discarded=0 AND c.Stats.Total=0",
+    "expected": "Manual exit is accounted once even on concurrent interruption"
+  },
+  {
+    "id": 70,
+    "globalId": 121,
+    "name": "Manual exit fault at physical exit",
+    "setup": "manualCase:=TRUE;",
+    "step": "h.Start:=FALSE; h.ManualSelected:=TRUE;\n IF tick=3 THEN h.LoadComponent:=TRUE; END_IF;\n CASE manualStep OF\n 0: IF m.Sensors.Available THEN manualStep:=1; END_IF;\n 1: h.JogConveyor:=TRUE; IF m.Sensors.AtStation THEN sawTransport:=TRUE; manualStep:=2; END_IF;\n 2: h.JogClampClose:=TRUE; IF m.Sensors.ClampClosed THEN sawClose:=TRUE; manualStep:=3; END_IF;\n 3: h.JogPressExtend:=TRUE; IF m.Sensors.PressExtended THEN sawExtend:=TRUE; manualStep:=4; END_IF;\n 4: h.JogPressRetract:=TRUE; IF m.Sensors.PressHome THEN sawRetract:=TRUE; manualStep:=5; END_IF;\n 5: h.JogClampOpen:=TRUE; IF m.Sensors.ClampOpen THEN sawOpen:=TRUE; manualStep:=6; END_IF;\n 6: h.JogUnload:=TRUE;\n END_CASE; IF NOT triggered AND (manualStep=6) AND (m.exitT.ET>=T#1490ms) THEN fire:=TRUE;eventKind:=1; END_IF;",
+    "predicate": "triggered AND c.Stats.ManualExited=1 AND c.Stats.Discarded=0 AND c.Stats.Total=0",
+    "expected": "Manual exit is accounted once even on concurrent interruption"
+  },
+  {
+    "id": 71,
+    "globalId": 122,
+    "name": "Recovery exit STOP at physical exit",
+    "setup": "",
+    "step": "IF NOT recoveryStarted AND (c.State=E_State.ExtendPress) THEN h.Stop:=TRUE;recoveryStarted:=TRUE;eventTick:=tick; END_IF;\n IF recoveryStarted AND NOT triggered THEN h.Reset:=tick=eventTick+2; END_IF;\n IF NOT triggered AND (c.State=E_State.RecoverEject) AND (m.exitT.ET>=T#1490ms) THEN fire:=TRUE;eventKind:=0; END_IF;",
+    "predicate": "triggered AND c.Stats.Discarded=1 AND c.Stats.Total=0",
+    "expected": "Recovery discard is committed on physical exit before concurrent STOP/fault"
+  },
+  {
+    "id": 72,
+    "globalId": 123,
+    "name": "Recovery exit fault at physical exit",
+    "setup": "",
+    "step": "IF NOT recoveryStarted AND (c.State=E_State.ExtendPress) THEN h.Stop:=TRUE;recoveryStarted:=TRUE;eventTick:=tick; END_IF;\n IF recoveryStarted AND NOT triggered THEN h.Reset:=tick=eventTick+2; END_IF;\n IF NOT triggered AND (c.State=E_State.RecoverEject) AND (m.exitT.ET>=T#1490ms) THEN fire:=TRUE;eventKind:=1; END_IF;",
+    "predicate": "triggered AND c.Stats.Discarded=1 AND c.Stats.Total=0",
+    "expected": "Recovery discard is committed on physical exit before concurrent STOP/fault"
+  },
+  {
+    "id": 73,
+    "globalId": 124,
+    "name": "Repeated sampled exit frame is not recounted",
+    "setup": "",
+    "step": "IF (replay=0) AND m.Sensors.ExitDetected THEN replay:=1; END_IF;",
+    "predicate": "c.Stats.Total=1 AND m.OKBinCount=1",
+    "expected": "Three repeated exit-feedback samples do not duplicate production"
+  },
+  {
+    "id": 74,
+    "globalId": 125,
+    "name": "Depth snapshot latched NOK",
+    "setup": "inj.DepthMm:=10.3;",
+    "step": "IF c.Quality.Evaluated THEN inj.DepthMm:=10.0; END_IF;",
+    "predicate": "c.Quality.StoredDepthMm=10.3 AND NOT c.Quality.Accepted AND c.Stats.NOK=1",
+    "expected": "Stored NOK depth remains separate from later nominal live depth"
+  },
+  {
+    "id": 75,
+    "globalId": 126,
+    "name": "Invalid inspection snapshot retained",
+    "setup": "inj.InvalidMeasurement:=TRUE;",
+    "step": "IF NOT triggered AND (c.Mode=E_Mode.Faulted) THEN fire:=TRUE;eventKind:=1; END_IF;\n IF triggered THEN inj.InvalidMeasurement:=FALSE; END_IF;",
+    "predicate": "c.Quality.Evaluated AND NOT c.Quality.StoredValid AND NOT c.Quality.Accepted AND c.Stats.Total=0 AND c.Stats.Discarded=1",
+    "expected": "Invalid sample is stored, never accepted and recovered as discard"
+  },
+  {
+    "id": 76,
+    "globalId": 127,
+    "name": "Uninspected exit under failed station sensor",
+    "setup": "inj.StationSensorFailed:=TRUE;",
+    "step": "IF NOT triggered AND (c.Fault.Code=102) THEN fire:=TRUE;eventKind:=0;END_IF;",
+    "predicate": "triggered AND c.Mode=E_Mode.Idle AND c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1",
+    "expected": "Uninspected physical exit is discarded exactly once; subsequent timeout/recovery adds no production or duplicate discard"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "OK: STOP on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 2,
+    "name": "OK: STOP on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 3,
+    "name": "OK: contradictory feedback fault on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 4,
+    "name": "OK: contradictory feedback fault on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 5,
+    "name": "OK: mode change on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 6,
+    "name": "OK: mode change on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 7,
+    "name": "NOK: STOP on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 8,
+    "name": "NOK: STOP on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 9,
+    "name": "NOK: contradictory feedback fault on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 10,
+    "name": "NOK: contradictory feedback fault on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 11,
+    "name": "NOK: mode change on exit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  },
+  {
+    "id": 12,
+    "name": "NOK: mode change on ConfirmExit scan",
+    "expected": "One virtual-bin entry and one production entry; no lost/duplicate accounting"
+  }
+]

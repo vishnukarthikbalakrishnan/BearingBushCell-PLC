@@ -1,0 +1,25 @@
+CODESYS.exe CODESYS V3.5 SP21 Patch 1, ScriptEngine.plugin 4.1.0.0
+Audit project <repo>\BearingBushCell.project
+FINAL NATIVE PROJECT CLEAN REBUILD
+------ Build started: Application: EducationalSimulation.Sim.EducationalSimulation.Application -------
+Typify code...
+Compile complete -- 0 errors, 0 warnings
+Additional code checks ...
+Additional code checks complete -- 0 errors
+Task interval t#10ms
+Libraries Array[str](('Standard, * (System)', '#3SLicense', '#CmpLog', 'SysTypes2 Interfaces, * (System)', '#CAA Types', '#SysCpuHandling', '#SysMem', 'CmpErrors2 Interfaces, * (System)', '#Standard', '#Component Manager', '#CmpEventMgr', 'CmpEventMgr Interfaces, * (System)', '#CmpEventMgr Implementation', '#CmpApp', '#CmpCodeMeter', '#CAA Device Diagnosis', '#IoStandard', 'Base Interfaces, * (System)', '#CmpIoMgr Implementation', 'CmpIoMgr Interfaces, * (System)', 'IoDriver Interfaces, * (System)', 'SysTypes Interfaces, * (System)', '#CmpAsyncMgr', '#CommFB', 'IoDriver Profibus2 Interfaces, * (System)', '#BreakpointLogging', '#System_VisuElems', '#CmpVisuHandler', '#CmpBitmapPool', '#CmpDynamicText', 'Visu Interfaces, * (System)', 'Datasources Interfaces, * (3S - Smart Software Solutions GmbH)', '#System_VisuElemBase', '#SysTarget', '#SysTime', '#SysTimeCore', '#SysTimeRtc', '#SysShm', 'SysShm Interfaces, * (System)', '#SysShm Implementation', '#SysProcess', 'SysProcess Interfaces, * (System)', '#SysProcess Implementation', '#CmpTargetVisu', '#StringUtils', 'Unit Conversion Interfaces, * (Intern)', '#Standard64', '#CmpSchedule', '#Collections', 'Collections Interfaces, * (System)', '#CAA MemBlockMan', '#CAA Callback', '#CAA ResMan', '#FloatingPointUtils', 'Data Server Interfaces, * (System)', 'Monitoring Data Interfaces, * (System)', '#SysFile', '#Util', '#ElementCollections', '#CAA FB Factory', '#SysSem', 'SysSem Interfaces, * (System)', '#SysSem Implementation', 'SysTime, 3.5.9.0 (System)', 'IecVarAccess3 Interfaces, * (System)', 'VisuUserMgmt3 Interfaces, * (System)', '#CmpCrypto Implementation', 'CmpCrypto Interfaces, * (System)', 'CmpUserMgr, 3.5.17.0 (System)', 'CmpUserMgr Interfaces, * (System)', '#CmpUserMgr Implementation', '#VisuShared', '#CmpIecTask', '#CmpSettings', '#System_VisuInputs', '#System_VisuElemMeter', '#System_VisuElemsSpecialControls', '#System_VisuElemsWinControls', '#System_VisuElemTextEditor', '#System_VisuElemTrace', '#CmpTraceMgr', 'VisuElemsDateTime Interfaces, * (Intern)', '#VisuTrendStorageAccess', '#TraceMgrUtils', '#CmpBinTagUtilIec', '#CDSV3ProtocolUtils', 'Trace Mgr2 Interfaces, * (Intern)', '#CAA Storage', '#CAA Storage Imp', '#SysTask', '#Rts Service Handler', '#CmpSrv', '#VisuFPlot', '#System_VisuNativeControl', '#System_VisuElemsAlarm', 'Alarm Manager Interfaces, * (Intern)', 'Alarm Manager Internal Interfaces, * (Intern)', '#AlarmManager', '#System_VisuElemCamDisplayer', '#System_VisuElem3DPath', '#System_VisuElemsDateTime', '#System_VisuElemXYChart'))
+PASS all 20 IEC sources match native project declarations and bodies
+Native import result ok
+NATIVE EXPORT ROUNDTRIP REBUILD
+------ Build started: Application: EducationalSimulation.Sim.EducationalSimulation.Application -------
+Typify code...
+Compile complete -- 0 errors, 0 warnings
+Additional code checks ...
+Additional code checks complete -- 0 errors
+PLCOPEN XML ROUNDTRIP REBUILD
+------ Build started: Application: PLCWinNT.Sim.PLCWinNT.Application -------
+Typify code...
+Compile complete -- 0 errors, 0 warnings
+Additional code checks ...
+Additional code checks complete -- 0 errors
+PASS native and PLCopen XML imports, source synchronization, installed inventory

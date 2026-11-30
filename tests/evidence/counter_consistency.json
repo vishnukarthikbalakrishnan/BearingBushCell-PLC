@@ -1,0 +1,34 @@
+{
+  "execution": "Actual CODESYS simulation",
+  "regressionScanFrames": 150050,
+  "auditScanFrames": 152076,
+  "invariantFailureMasks": [
+    "DWORD#0"
+  ],
+  "contracts": [
+    "Total = OK + NOK",
+    "Physical OK bin = production OK",
+    "Physical NOK bin = production NOK + Discarded + ManualExited"
+  ],
+  "stationSensorRegression": {
+    "expected": "Fault 102; zero production; actuators inhibited",
+    "observed": "'fault=102;total=0;OK=0;NOK=0;discarded=1;mode=4;cycle=T#0ms;OKbin=0;NOKbin=1;predicate=TRUE'",
+    "name": "Station sensor failure symptom",
+    "id": 14,
+    "execution": "Actual CODESYS simulation; 10ms logical model scans, 100 per task call",
+    "status": "PASS",
+    "predicate": "c.Fault.Code = 102 AND c.Mode = E_Mode.Faulted AND c.Stats.Total = 0 AND NOT c.Cmd.Conveyor AND NOT c.Cmd.PressExtend"
+  },
+  "dedicatedStationExitCase": {
+    "expected": "Uninspected physical exit is discarded exactly once; subsequent timeout/recovery adds no production or duplicate discard",
+    "step": "IF NOT triggered AND (c.Fault.Code=102) THEN fire:=TRUE;eventKind:=0;END_IF;",
+    "observed": "'total=0;OK=0;NOK=0;discard=1;manual=0;bins=1;storedForce=0.0;storedDepth=0.0;inv=0;firstFailure=-1'",
+    "name": "Uninspected exit under failed station sensor",
+    "id": 76,
+    "execution": "Actual CODESYS simulation, deterministic 10ms model scans",
+    "setup": "inj.StationSensorFailed:=TRUE;",
+    "status": "PASS",
+    "globalId": 127,
+    "predicate": "triggered AND c.Mode=E_Mode.Idle AND c.Stats.Total=0 AND c.Stats.Discarded=1 AND m.NOKBinCount=1"
+  }
+}

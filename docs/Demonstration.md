@@ -1,6 +1,6 @@
 # Native simulation walkthrough
 
-Use the pinned installation and saved simulation setting described in README. Debug → Start runs the PLC. Open CellOverview. The native renderer setting is already saved; no user construction or input workaround is required.
+This walkthrough describes behaviour observed in the maintainer's native CODESYS project (CODESYS V3.5 SP21 Patch 1, built-in simulation), which is not published. It assumes that project, or a reconstruction of it (see [Reconstruction_Guide.md](Reconstruction_Guide.md), unverified). Debug → Start runs the PLC; open CellOverview.
 
 ## Automatic and animated demonstration
 

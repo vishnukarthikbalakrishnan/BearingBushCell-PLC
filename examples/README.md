@@ -1,6 +1,6 @@
 # Worked examples
 
-All examples run in the CODESYS built-in simulation (see the main README for setup). Values are hypothetical. Expected results are those recorded in `tests/evidence/` (test IDs in brackets) and in `tests/evidence/hmi_ui_check.md`.
+The examples describe behaviour observed in the maintainer's native CODESYS project in the built-in simulation. That project is not published; a reconstruction would be needed to repeat them (see [docs/Reconstruction_Guide.md](../docs/Reconstruction_Guide.md), unverified). Values are hypothetical. Expected results are those recorded in `tests/evidence/` (test IDs in brackets) and in `tests/evidence/hmi_ui_check.md`.
 
 ## 1. Nominal accepted part
 

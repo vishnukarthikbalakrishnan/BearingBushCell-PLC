@@ -1,16 +1,38 @@
 # BearingBushCell-PLC
 
-A CODESYS Structured Text (IEC 61131-3) controller for a **simulated** bearing-bush assembly and inspection cell, together with an independent virtual machine model, a CODESYS HMI and a PLC-resident test suite. The native CODESYS project is not published; the Structured Text sources, test definitions and recorded results are.
+IEC 61131-3 Structured Text controller for a **simulated** bearing-bush assembly and inspection cell: transport, clamping, pressing, force/depth inspection, OK/NOK sorting. It runs in the CODESYS simulation together with a separate virtual machine model, and ships with a PLC-resident test suite.
 
-> **Scope and status.** Independent educational simulation. **The native CODESYS project is not included, and rebuilding the application from the published source files has not been tested.** Never connected to physical equipment; no hardware I/O; no communication interface; no physical validation; no certified safety function. All process values are hypothetical, and **force and depth are simulated values, not measurements**.
+> **Scope.** Educational simulation. No physical equipment, no hardware I/O, no communication interface, no physical validation. Force and depth are **simulated values, not measurements**. Interlocks and Stop are ordinary application logic, **not certified safety functions**. The native CODESYS project is **not included**, and rebuilding the application from the published sources has **not been tested**.
 
-**Contents:** [Objective](#engineering-objective) · [Architecture](#architecture) · [Sequence and modes](#operating-sequence) · [I/O](#simulated-io) · [Reproduction](#reproduction) · [Functionality](#implemented-functionality) · [Test results](#verified-test-results) · [Limitations](#known-limitations) · [Third-party notices](#third-party-notices)
+![Machine view during unloading: accepted part moving to the OK bin, stored force 2000 N, depth 10 mm, production total 2](screenshots/hmi_machine_ok_route.png)
 
-**Kurzfassung (DE):** Simulierte Lagerbuchsen-Montage- und Prüfzelle (Transport, Spannen, Einpressen, Kraft-/Wegprüfung, OK/NIO-Sortierung) als IEC-61131-3-Programm in Structured Text für CODESYS. Steuerung und virtuelles Maschinenmodell sind getrennt. Enthalten sind Betriebsarten Automatik/Hand, simuliertes Stoppen (kein Not-Halt), Störungserkennung mit Wiederanlauf, CODESYS-Visualisierung und 127 in der CODESYS-Simulation ausgeführte Testfälle. Keine reale Anlage, keine Inbetriebnahme, keine zertifizierte Sicherheitsfunktion.
+*MachineView in the CODESYS simulation: an accepted part moves toward the OK bin while the stored inspection values (2000 N, 10.000 mm) and counters are shown. The schematic is driven by model timers and is illustrative.*
 
-## Engineering objective
+## Project highlights
 
-Practise the structure of a small station controller: a sequence with feedback supervision and timeouts, operating modes with defined priorities, actuator interlocks, fault diagnosis with controlled recovery, an accept/reject decision from force and depth limits, and production counters that stay consistent under interruptions. The controller is tested against a separate plant model so that it cannot "invent" its own feedback.
+| | |
+|---|---|
+| Platform | CODESYS V3.5 SP21 Patch 1 (3.5.21.10), built-in simulation device |
+| Language | IEC 61131-3 Structured Text, 18 application source files |
+| Tests | **127 of 127** recorded automated simulation test cases passed (PLC-resident, 51 regression + 76 audit) |
+| Compilation | 0 errors, 0 warnings (recorded; re-run during publication review) |
+| Operation | Automatic cycle, manual mode with guarded load/jog/unload, Stop, Reset and recovery |
+| Faults | 11 injectable fault types, diagnostic codes 101–109, first-fault latching, stepwise recovery |
+| Architecture | Controller and virtual machine model are separate; the controller only sees sensor signals |
+| Quality and statistics | Inclusive force/depth limits, latched OK/NOK result, stored inspection snapshot, counters with conservation checks |
+
+**Kurzfassung (DE):** Simulierte Lagerbuchsen-Montage- und Prüfzelle (Transport, Spannen, Einpressen, Kraft-/Wegprüfung, OK/NIO-Sortierung) als IEC-61131-3-Programm in Structured Text für CODESYS. Steuerung und virtuelles Maschinenmodell sind getrennt. Enthalten sind Betriebsarten Automatik/Hand, simuliertes Stoppen (kein Not-Halt), Störungserkennung mit Wiederanlauf, CODESYS-Visualisierung und 127 in der CODESYS-Simulation ausgeführte Testfälle. Keine reale Anlage, keine Inbetriebnahme, keine zertifizierte Sicherheitsfunktion. Das native CODESYS-Projekt ist nicht enthalten.
+
+## Engineering competencies demonstrated
+
+- Structuring a station controller as function blocks with clear responsibilities, in Structured Text.
+- Scan-cycle reasoning: execution order, one-scan command latency, edge detection, deterministic model time.
+- Operating modes with explicit priorities; actuator interlocks that apply in every mode.
+- Feedback supervision with timeouts, fault diagnosis and controlled recovery.
+- Simulation-based testing: a separate plant model, fault injection, boundary-value and timing-variant tests, per-scan invariants.
+- Finding and correcting a timing-related accounting defect with reproducible evidence: see the [case study](docs/Case_Study_Exit_Accounting.md).
+
+Not demonstrated: physical commissioning, fieldbus or OPC UA communication, hardware I/O, functional safety, Siemens or Beckhoff tooling.
 
 ## Architecture
 
@@ -29,34 +51,26 @@ flowchart LR
   SEN --> C
 ```
 
-| Part | Files | Role |
-|---|---|---|
-| Controller | `src/FB_AssemblySequence.st` and the mode, fault, quality, statistics and actuator blocks | Sequence, modes, interlocks, faults, quality, counters |
-| Plant model | `src/FB_VirtualMachine.st`, `src/FB_TickTimer.st` | Conveyor, clamp, press and component movement from commands, timers and injected faults |
-| Top level | `src/PLC_PRG.st` | Calls plant (with the previous scan's commands), then controller; heartbeat; test triggers |
-| Data types | `src/ST_*.dut.st`, `src/E_*.dut.st` | Commands, sensors, HMI, configuration, fault injection, modes, states |
-| Tests inside the PLC | `tests/plc/FB_TestHarness.st`, `tests/plc/FB_AuditTests.st` | Run the real function blocks in the CODESYS simulation |
-
-Scan order: `PLC_PRG` calls the plant first, using the commands computed in the previous scan, and then the controller with the new sensor snapshot. Controller inputs therefore never depend on commands computed later in the same scan. Model time advances by a fixed `ScanTime` (10 ms) per call, not by the wall clock; see [docs/Architecture.md](docs/Architecture.md).
+`PLC_PRG` calls the plant first, using the commands computed in the previous scan, then the controller with the new sensor snapshot. Model time advances by a fixed 10 ms per call. Details: [docs/Architecture.md](docs/Architecture.md).
 
 ## Operating sequence
 
-One Start edge requests one cycle. Holding Start does not repeat production.
+One Start edge requests one cycle; holding Start does not repeat production.
 
 ```mermaid
 stateDiagram-v2
   [*] --> Ready
-  Ready --> WaitPart: Start edge, press home, clamp open, cell empty, no fault
+  Ready --> WaitPart: Start edge, permissives met
   WaitPart --> Transport: component available
   Transport --> CloseClamp: part at station
-  CloseClamp --> ExtendPress: clamp closed feedback
-  ExtendPress --> Inspect: press extended feedback
-  Inspect --> RetractPress: valid sample, result latched OK or NOK
+  CloseClamp --> ExtendPress: clamp closed
+  ExtendPress --> Inspect: press extended
+  Inspect --> RetractPress: valid sample, result latched
   RetractPress --> OpenClamp: press home
   OpenClamp --> Sort: clamp open
   Sort --> Unload: route selected
   Unload --> ConfirmExit: exit detected
-  ConfirmExit --> Ready: cleanup, return to Idle
+  ConfirmExit --> Ready: cleanup, Idle
   state Recovery {
     [*] --> RecoverPress
     RecoverPress --> RecoverClamp: press home
@@ -65,126 +79,61 @@ stateDiagram-v2
   }
 ```
 
-Operating modes (`E_Mode`): Idle, Automatic, Manual, Stopped, Faulted, Recovery.
-
-- **Priority:** contradictory sensor feedback (Faulted) > Stop > mode change > Reset > Start. Edges are sampled even while Stop suppresses them, so a held Start cannot restart the cell later.
-- **Stopped / Faulted** remove all movement requests. Leaving them requires a Reset edge, which starts Recovery (press home, clamp open, eject remaining part to the reject route). Recovery never restarts a cycle.
-- **Manual** allows jogging through the same actuator interlocks, a guarded one-shot "load component", and a separate "unload". Manual exits are counted separately from production.
-- **Faults** are detected symptoms (codes 101–109, see [docs/Fault_Catalogue.md](docs/Fault_Catalogue.md)); the first symptom is latched until recovery succeeds.
-
-## Simulated I/O
-
-No physical addresses exist. The structures below connect controller and plant in memory only. Full table: [docs/IO_Assignment.md](docs/IO_Assignment.md).
-
-| Signal | Direction (controller view) | Type | Meaning |
-|---|---|---|---|
-| Feed | output | BOOL | Request one component at the inlet |
-| Conveyor | output | BOOL | Transport / eject (needs press home and clamp open) |
-| ClampClose / ClampOpen | output | BOOL | Mutually exclusive clamp directions |
-| PressExtend / PressRetract | output | BOOL | Mutually exclusive press directions |
-| SortOK | output | BOOL | TRUE routes the part to the OK bin, FALSE to NOK |
-| Available, AtStation, PartPresent | input | BOOL | Inlet, station and presence sensing |
-| ExitDetected | input | BOOL | One-scan exit pulse |
-| ClampClosed / ClampOpen | input | BOOL | Clamp position feedback |
-| PressHome / PressExtended | input | BOOL | Press position feedback |
-| MeasurementValid | input | BOOL | Sample valid (press extended, no injected fault) |
-| ForceN, DepthMm | input | REAL | Simulated force [N] and insertion depth [mm] |
-
-Hypothetical inspection limits: force 1500–2500 N, depth 9.8–10.2 mm (inclusive).
-
-## Software requirements
-
-- To run the program: CODESYS Development System **V3.5 SP21 Patch 1 (3.5.21.10)** with the Control Win V3 simulation device and Visualization 4.7, and a native project containing the sources in `src/`. The maintainer's project was built and tested with this version only.
-- Not required: PLC hardware, runtime licence, Python or Node.js on the desktop. The `.py` files in `tools/` run inside CODESYS' own scripting engine.
-
-## Reproduction
-
-The native CODESYS project is not part of this repository. What is published:
-
-- `src/` – the application's Structured Text declarations and bodies. Each file holds the declaration, then `// @implementation`, then the body, as exported from the project objects.
-- `tests/plc/` – the PLC-resident test harness; `tests/*.json` – scenario definitions with expected results.
-- `tests/evidence/` – recorded results (expected and observed per case), build logs, HMI observations.
-- `tools/` – the scripts used to compile the project and run both test suites in the CODESYS scripting engine, headless, on the simulation device. They expect a native project at `codesys/BearingBushCell.project`, which you would have to recreate from `src/`; this path has not been tested.
-- [docs/Demonstration.md](docs/Demonstration.md) and [examples/README.md](examples/README.md) describe the automatic, NOK, manual, stop and fault-recovery behaviour as seen in the CODESYS simulation.
-
-The saved HMI setting *Support client animations and overlay of native elements* was disabled in the maintainer's project because button input did not work with it enabled on the maintainer's installation; the cause was not diagnosed ([tests/evidence/hmi_ui_check.md](tests/evidence/hmi_ui_check.md)).
-
-## Implemented functionality
-
-- Sequential control with feedback supervision and per-step timeouts.
-- Idle / Automatic / Manual / Stopped / Faulted / Recovery modes with defined priorities.
-- Interlocks: conveyor needs press home and clamp open; clamp needs press home and conveyor off (closing also needs a part at the station); press extension needs clamp closed, part present and conveyor off; opposing requests inhibit both directions.
-- Edge detection (`R_TRIG`) for Start, Reset, load request and exit event; a fixed-step software timer for deterministic model time; a standard `TON` for the heartbeat.
-- Fault codes 101–109 with first-fault latching and stepwise recovery.
-- Force/depth inspection with inclusive limits, a latched OK/NOK result and a stored snapshot of the inspected values.
-- Counters: total, OK, NOK, discarded, manual exits, last and average cycle time, with conservation rules checked every scan in the tests.
-- Plant model independent of the controller, with injectable faults (blocked movements, failed sensors, contradiction, invalid measurement, missing part, force/depth values).
-- Native CODESYS visualization: overview, manual controls, fault injection, and a simple machine schematic driven by model timers (illustrative, not a physical position sensor).
+Modes: Idle, Automatic, Manual, Stopped, Faulted, Recovery. Priority: contradictory feedback > Stop > mode change > Reset > Start. Stopped and Faulted need a Reset edge, which starts Recovery; recovery never restarts a cycle. See [docs/State_Machine.md](docs/State_Machine.md), [docs/Functional_Specification.md](docs/Functional_Specification.md), [docs/IO_Assignment.md](docs/IO_Assignment.md) and [docs/Fault_Catalogue.md](docs/Fault_Catalogue.md).
 
 ## Verified test results
 
-Details and sources: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md). Counts of different kinds are listed separately and are not added up beyond the first row.
+**127 automated test cases** (51 regression + 76 audit, no overlap) were executed as PLC code in the CODESYS simulation and all passed. 127 is a count of test cases, not of independent scenarios: 60 are timing variants of two scenarios, and 8 are block-level unit tests.
 
-**127 automated test cases** (51 regression + 76 audit, no overlap), all passed in the CODESYS simulation. They run as PLC code in the CODESYS simulation runtime and check the controller against the simulated plant.
+| Kind | Count | IDs |
+|---|---:|---|
+| Block-level unit tests | 8 | 30–35, 39, 40 |
+| System-level regression scenarios | 43 | 1–29, 36–38, 41–51 |
+| Parameterised timing variants | 60 | 52–111 |
+| Other audit scenarios | 16 | 112–127 |
 
-| Kind of case within the 127 | Count | IDs | Meaning |
-|---|---:|---|---|
-| Block-level unit tests | 8 | 30–35, 39, 40 | Single blocks (statistics, timer, quality, clamp, press) in a fixture |
-| System-level regression scenarios | 43 | 1–29, 36–38, 41–51 | Limits, faults, priorities, recovery, counting, one normal-time cycle (51) |
-| Parameterised timing variants | 60 | 52–111 | Exit-boundary timing (OK/NOK × Stop/fault/mode change × offsets −2…+2 scans) and interruption in each of ten states |
-| Other audit scenarios | 16 | 112–127 | Manual workflow, stored inspection snapshot, manual and recovery exits, uninspected exit |
-
-Because 60 cases are variants of two scenarios, 127 is a count of test cases, not of independent scenarios.
-
-| Evidence status | Items |
+| Evidence status | |
 |---|---|
-| **Re-run during publication review** (second CODESYS session on copies of the native project) | Rebuild: 0 errors, 0 warnings. All 127 cases pass with observed results identical to the recorded ones. 150,050 + 152,076 scan frames checked; all invariant masks zero. The 20 `.st` files equal the objects in the native project. |
-| **Recorded in the original run only, not reproduced** | The 12-case pre-fix reproduction (12 failures by design), native-export and PLCopen round trips, and the HMI observations below |
-| **HMI observations (manual, not reproduced)** | 8 GUI actions on one PC with the native renderer (navigation, START, load, conveyor toggle, live/stored values), documented with screenshots in [tests/evidence/hmi_ui_check.md](tests/evidence/hmi_ui_check.md). Not a test count; not every button was exercised |
-| **Not tested** | Communication (no OPC UA/Modbus/fieldbus exists), Python reference model (none exists), physical hardware, real-time jitter, functional safety |
+| Recorded in the original run | All 127 results with expected and observed values: [tests/evidence/](tests/evidence/) |
+| Re-run during publication review (not by an independent party) | Rebuild without errors or warnings, all 127 cases passed with identical observed results |
+| Recorded only, not re-run | HMI observations, export round trips, the 12-case pre-fix reproduction |
+| Not tested | Communication, hardware, real-time jitter, functional safety |
 
-The scan-frame figure counts frames, each evaluating several invariants, not assertions. The simulated plant is part of this project, so the tests show logic consistency with that model, not behaviour on a machine.
+Details and sources: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md), [tests/Test_Specification.md](tests/Test_Specification.md), [docs/Requirements_Traceability.md](docs/Requirements_Traceability.md).
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![Overview with stored and live measurements](screenshots/hmi_live_stored_distinction.png) | ![Machine schematic after a cycle](screenshots/hmi_machine_completed.png) |
-| Overview: live force versus stored inspection value | Machine schematic after one accepted part |
+| | | |
+|---|---|---|
+| ![Press extended](screenshots/hmi_machine_press.png) | ![Live and stored values](screenshots/hmi_live_stored_distinction.png) | ![Manual controls](screenshots/hmi_manual_loaded.png) |
+| Press extended during a cycle | Live versus stored force | Manual load of a component |
 
-More images: [`screenshots/`](screenshots/). They show the CODESYS IDE with the simulation running.
+All images show the CODESYS IDE with the simulation running; more in [screenshots/](screenshots/). HMI observations: [tests/evidence/hmi_ui_check.md](tests/evidence/hmi_ui_check.md).
 
 ## Known limitations
 
-- Simulation only. No hardware I/O, no commissioning, no physical validation, no communication. The interlocks and the Stop function are ordinary application logic: they are **not safety functions, not certified** (no IEC 61508/ISO 13849 claim), and "Stop" is not an emergency-stop circuit.
-- Force and displacement (depth) are constants injected per test or demo, not derived from the press movement; there is no force-displacement curve and no sensor model. The inspection logic (limits, latch, routing) is implemented; the "measurements" are simulated.
-- Fixed logical scan time; delayed real scans are not reflected. No inertia, sensor debounce, jitter or wear. A resumed partial movement restarts its full delay.
-- Sorting is an ideal digital route without a sorter actuator or bin sensor.
-- Counters are volatile. One Start gives one cycle.
-- The test code lives in the same CODESYS application as the controller (`PLC_PRG.RunTests` / `RunAudit`); a production project would separate them.
-- Many tests assert the final state of a fixture; only the added scan invariants are evaluated continuously.
-- GUI behaviour was observed on one PC with the native renderer only.
-- `src/PLC_PRG.st` contains a garbled comment (`scan'startEdge`); it has no functional effect. It is kept as exported so that the sources match the native project.
-- Only CODESYS V3.5 SP21 Patch 1 was used. Other versions are untested. Compiling the project on another machine was not tested.
+- Simulation only: no hardware I/O, no commissioning, no physical validation, no communication interface.
+- Force and displacement (depth) are constants injected per test or demo, not derived from the press movement.
+- Interlocks and Stop are application logic, not certified. There is no emergency-stop or functional-safety implementation.
+- Fixed logical scan time; no inertia, debounce, jitter or wear; sorting is an ideal digital route.
+- The test harness sits in the same CODESYS application as the controller; most tests check the final state of a fixture.
+- Counters are volatile; one Start gives one cycle.
+- Only CODESYS V3.5 SP21 Patch 1 was used. GUI behaviour was observed on one PC with one renderer setting.
 
-More detail: [docs/Known_Limitations.md](docs/Known_Limitations.md), [docs/Audit_Revision.md](docs/Audit_Revision.md).
+Full list: [docs/Known_Limitations.md](docs/Known_Limitations.md).
 
-## Possible future work
+## Reproduction
 
-- Derive force and displacement from the press movement and apply limits to the force-displacement curve.
-- Move the test harness out of the application, e.g. into a separate test project or library.
-- Run the controller as a CODESYS Control runtime on a soft PLC with a simulated fieldbus or OPC UA link to the model.
-- Persistent production data and an alarm journal.
-- Hardware-oriented I/O mapping and a documented risk assessment before any physical use.
+Cloning this repository does **not** give an executable application. The native project is not published. The Structured Text sources are in `src/`; a step-by-step reconstruction outline is in [docs/Reconstruction_Guide.md](docs/Reconstruction_Guide.md) and is **unverified**.
 
 ## Repository layout
 
 ```
-src/          Structured Text sources (controller, plant model, data types)
-tests/        scenario definitions, PLC test harness sources, recorded results
-docs/         architecture, specification, fault catalogue, audit notes, test results
-screenshots/  HMI observations (CODESYS IDE, simulation running)
-examples/     worked demonstration examples
+src/          18 application sources (controller, plant model, data types)
+tests/        scenario definitions, 2 PLC test-harness sources (tests/plc), recorded results
+docs/         documentation index: docs/README.md
+screenshots/  HMI observations
+examples/     demonstration examples
 tools/        CODESYS scripting-engine helpers used to compile and run the tests
 ```
 

@@ -21,3 +21,14 @@ No physical addresses are assigned. ST_Commands connects Cell.Cmd to Machine.Cmd
 | Location | sensor INT | 0 empty, 1 inlet/transport, 2 station/unload |
 
 Operator variables are under PLC_PRG.HMI. Injection controls are under PLC_PRG.Injection. Configurable process parameters are under PLC_PRG.Config. Diagnostic, quality and production data are under PLC_PRG.Cell.
+
+## Operator and injection variables (from `ST_HMI` and `ST_Injection`)
+
+| Structure | Fields | Notes |
+|---|---|---|
+| `ST_HMI` | `Start`, `Reset`, `LoadComponent` | One-shot inputs; cleared by `PLC_PRG` after each scan |
+| `ST_HMI` | `Stop`, `ManualSelected` | Maintained levels |
+| `ST_HMI` | `JogConveyor`, `JogClampClose`, `JogClampOpen`, `JogPressExtend`, `JogPressRetract`, `JogUnload` | Maintained manual requests, subject to the interlocks |
+| `ST_Injection` | `MissingPart`, `ConveyorJam`, `StationSensorFailed`, `ClampCloseBlocked`, `ClampFeedbackFailed`, `PressExtendBlocked`, `PressRetractBlocked`, `ClampOpenBlocked`, `UnloadBlocked`, `InvalidMeasurement`, `Contradiction` | 11 fault injections read only by the plant model |
+| `ST_Injection` | `ForceN`, `DepthMm` | Simulated force and depth fed to the sensor structure (default 2000 N, 10 mm) |
+| `ST_Config` | movement times, timeouts, force and depth limits | Hypothetical process parameters |
